@@ -1,0 +1,170 @@
+{
+  "chainId": 19480,
+  "abi": [
+    {
+      "type": "function",
+      "name": "submit",
+      "inputs": [
+        {
+          "name": "qmsBlock",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "bits",
+          "type": "uint256[4]",
+          "internalType": "uint256[4]"
+        },
+        {
+          "name": "claimedEnergy",
+          "type": "int256",
+          "internalType": "int256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "event",
+      "name": "Submitted",
+      "inputs": [
+        {
+          "name": "qmsBlock",
+          "type": "uint64",
+          "indexed": true,
+          "internalType": "uint64"
+        },
+        {
+          "name": "solver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "bits",
+          "type": "uint256[4]",
+          "indexed": false,
+          "internalType": "uint256[4]"
+        },
+        {
+          "name": "claimedEnergy",
+          "type": "int256",
+          "indexed": false,
+          "internalType": "int256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "error",
+      "name": "BlockNotInPast",
+      "inputs": []
+    }
+  ],
+  "submissions": {
+    "1000": {
+      "tx": "0x1c3984a9c790d0ec059d5a3168578fbe54c97109c6ab271aab7d2bdd2497f095",
+      "energy": "-48153044764323298718",
+      "gasUsed": 27940
+    },
+    "12734": {
+      "tx": "0x667ee5223eea325c31f465fbe0af7b38172c71866edc9ede4f27c560c53f30f9",
+      "energy": "-52069037382367826154",
+      "gasUsed": 27940
+    },
+    "24468": {
+      "tx": "0x13322bf29a343f0dd4f4256b6995ae1fae5ff6e1cb522744b5c93c3dc502a53d",
+      "energy": "-49761886881261986340",
+      "gasUsed": 27940
+    },
+    "36202": {
+      "tx": "0x52abd246076d153eb2c7d8ce607c93f55da2d512660c4b6fb081c4bc9751e270",
+      "energy": "-50856412968570675987",
+      "gasUsed": 27940
+    },
+    "47935": {
+      "tx": "0x1d71b1cc341b4f336a19acc189d40cc6ac5b6f6024876ceb0e635d620f7051d4",
+      "energy": "-49376910742047710599",
+      "gasUsed": 27940
+    },
+    "59669": {
+      "tx": "0x28c44f5a4804272825064a3630351f364577f8414cf3a96acab60daafeb588bb",
+      "energy": "-51189286555067614424",
+      "gasUsed": 27940
+    },
+    "71403": {
+      "tx": "0xdbefb2d216e2186be5d019aba9403b2b29c2ec2ff868acb95aef1a385601b9c2",
+      "energy": "-49551924444519328256",
+      "gasUsed": 27940
+    },
+    "83137": {
+      "tx": "0xcffae5dfa525ca32ae981dd2125a2b000c3b9575cf6a9c565bc4a375d8000cd0",
+      "energy": "-49688578868253904043",
+      "gasUsed": 27970
+    },
+    "94871": {
+      "tx": "0x4269cb8c9bea621790e84e5717ade99df710a569512282c4253431edbbf971f5",
+      "energy": "-50803878345106803987",
+      "gasUsed": 27970
+    },
+    "106605": {
+      "tx": "0x3e2badf023514f7c5191995c5e409e65070080643f1286d491dc2f8569841fdf",
+      "energy": "-51350046792024840945",
+      "gasUsed": 27970
+    },
+    "118338": {
+      "tx": "0xe47c8c36c1f82f563a8c5feacdcb569b20bf90a6509b501c83e378f1c18e4f39",
+      "energy": "-50887257618257962777",
+      "gasUsed": 27970
+    },
+    "130072": {
+      "tx": "0xb4f92383bb85951c8f587abe3ffc98cbf00afa42a9fe52aa1a091cdcd9bc0cdf",
+      "energy": "-51895603069834843415",
+      "gasUsed": 27970
+    },
+    "141806": {
+      "tx": "0xcbfcc407476d0da628fe2cf7eb475133441154f38781d72c307ddbd80aaa1776",
+      "energy": "-51547378694104628618",
+      "gasUsed": 27970
+    },
+    "153540": {
+      "tx": "0xa8022e5cc2c3c0f4ef7474c39a714156eb392edbceaf895af3a52ac868e382e5",
+      "energy": "-48297050942757972482",
+      "gasUsed": 27970
+    },
+    "165274": {
+      "tx": "0x6397e3ec4d1be4b209ce0d6e1b887faeae1fc0e7e2dfcb44e656eaf25005cf16",
+      "energy": "-52031390350308313292",
+      "gasUsed": 27970
+    },
+    "177008": {
+      "tx": "0xd055c24e6b0755b8434e426eb099bbfff1874717c41a01b96c60fcf95897be56",
+      "energy": "-51975220388888445087",
+      "gasUsed": 27970
+    },
+    "188741": {
+      "tx": "0x0f20f0a4063de9480572a667e36e583d352c2e60348b2c631ec616566f0d6e9b",
+      "energy": "-51143906484987503175",
+      "gasUsed": 27970
+    },
+    "200475": {
+      "tx": "0x796a0a597155eb9b1f2b41db25efb712ec30c6cd7e808fc2b991b2c1c381bee6",
+      "energy": "-50219665451962938920",
+      "gasUsed": 27970
+    },
+    "212209": {
+      "tx": "0x0020ea9f4bd77f9521e20ccdbe4da40aa49ecdb4bb0d285bf191e5d39d13aa1a",
+      "energy": "-50533554493851912490",
+      "gasUsed": 27970
+    },
+    "223943": {
+      "tx": "0x62cbea2ccf4b0ec293e3e363e368820b9eb3a9b3b2d0e223f091d88a4981d44c",
+      "energy": "-50833150905093288530",
+      "gasUsed": 27970
+    }
+  },
+  "deployTx": "0xfb72df206f15943fe684ddf67c01f755ac637387b28fbca8d5a51c88e71e13df",
+  "address": "0xe14bad0c735ca56783877563dd2a4d90e4a5fdcc",
+  "deployBlock": 224122,
+  "deployGas": 127699
+}

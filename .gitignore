@@ -8,11 +8,14 @@ node_modules/
 out/
 cache/
 broadcast/
+.qubo-cache/
+solutions/
 *.log
 
 # records of rehearsals on another node
 deployments/local.json
 deployments/local-v2.json
+deployments/local-bestknown.json
 
 # editor and OS files
 .vscode/

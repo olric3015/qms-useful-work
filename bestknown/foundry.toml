@@ -1,0 +1,14 @@
+# Same settings style as v2. Use with: forge <command> --root bestknown
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["../node_modules"]
+allow_paths = [".."]
+remappings = ["forge-std/=../node_modules/forge-std/src/"]
+solc = "0.8.30"
+evm_version = "prague"
+optimizer = true
+optimizer_runs = 200
+fs_permissions = [{ access = "read", path = "./test/fixtures" }]
+

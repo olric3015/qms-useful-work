@@ -7,6 +7,7 @@ is paid after the deadline. Testnet only, not audited.
 | Version | Contract (source verified) |
 |---|---|
 | V2 | [`0xbbe0786558743304beee161a3936e9856b82ff52`](https://testnet.qmsscan.io/address/0xbbe0786558743304beee161a3936e9856b82ff52) |
+| BestKnownBoard | [`0xe14bad0c735ca56783877563dd2a4d90e4a5fdcc`](https://testnet.qmsscan.io/address/0xe14bad0c735ca56783877563dd2a4d90e4a5fdcc) |
 | v1 | [`0x90de35e40abdb111bf7ab277c6f85cd0fedc4de8`](https://testnet.qmsscan.io/address/0x90de35e40abdb111bf7ab277c6f85cd0fedc4de8) |
 
 ## v1 commands
@@ -82,3 +83,33 @@ together with the deploy steps.
 - A solver who does not reveal in time loses the bond, even if the cause was a lost salt or an outage.
 - The lowest revealed energy wins. The contract does not check that it is optimal or a valid tour.
 - There is no admin function: a posted job cannot be cancelled or changed.
+
+## Block QUBOs and best known solutions
+
+Every QMS block comes with a 1024-variable QUBO and its miner's solution. These tools recompute the
+energies exactly and search for better solutions. They only read, and cache downloads in `.qubo-cache/`.
+
+```
+npm run qubo -- verify <block> [bitsFile]                          # recompute the energy
+npm run qubo -- gap <block>                                        # single flips that improve the miner's solution
+npm run qubo -- solve <block> --seconds S [--from-miner] [--seed N]  # tabu search, saves to solutions/
+npm run qubo -- leaderboard 0xe14bad0c735ca56783877563dd2a4d90e4a5fdcc
+npm run qubo:test        # includes three real blocks
+npm run qubo:measure     # repeat the measurement below
+npm run bestknown:test   # contract tests
+```
+
+In 20 blocks, 30 s of tabu search from the miner's solution lowered the energy by a median of 11.60%
+(8.38% to 15.02%). See [research/miner-gap.md](research/miner-gap.md).
+
+`BestKnownBoard` (in `bestknown/`) is a public log of solutions. It checks no energies and stores
+nothing, so readers must verify every claim. [shared/leaderboard.ts](shared/leaderboard.ts) does that: it
+ranks solutions by their real energy and accepts a claim only if its claimed energy is exactly right.
+The code in `shared/` uses no Node-only APIs. Addresses and hashes are in
+[deployments/qms-testnet-bestknown.json](deployments/qms-testnet-bestknown.json).
+
+Known limits (testnet only, not audited):
+
+- The leaderboard scores at most the first 2000 distinct solutions per block. Someone who submits 2000
+  worthless ones first can keep later solutions out.
+- Submissions are public, so a pending one can be copied and mined first. The earliest one gets the credit.

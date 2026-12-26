@@ -9,7 +9,7 @@
   "scripts": {
     "build": "forge build",
     "fixtures": "node scripts/fixtures.ts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p shared",
     "test": "npm run typecheck && npm run test:helper && npm run test:contract",
     "gas": "forge build && node scripts/gas.ts",
     "deploy": "forge build && node scripts/deploy.ts",
@@ -24,7 +24,13 @@
     "v2:gas": "npm run v2:build && node scripts/v2/gas.ts",
     "v2:max-n": "node scripts/v2/max-n.ts",
     "v2:deploy": "npm run v2:build && node scripts/v2/deploy.ts",
-    "v2:demo": "node scripts/v2/demo.ts"
+    "v2:demo": "node scripts/v2/demo.ts",
+    "qubo": "node scripts/blocks/cli.ts",
+    "qubo:test": "node --test scripts/blocks/shared.test.ts scripts/blocks/golden.test.ts",
+    "qubo:measure": "node scripts/blocks/measure.ts",
+    "bestknown:test": "node scripts/blocks/fixtures.ts && forge test --root bestknown",
+    "bestknown:deploy": "forge build --root bestknown && node scripts/blocks/board.ts deploy",
+    "bestknown:submit": "node scripts/blocks/board.ts submit"
   },
   "dependencies": {
     "viem": "^2.58.15"
