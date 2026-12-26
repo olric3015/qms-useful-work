@@ -1,0 +1,37 @@
+{
+  "name": "qms-useful-work",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "forge build",
+    "fixtures": "node scripts/fixtures.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && npm run test:helper && npm run test:contract",
+    "gas": "forge build && node scripts/gas.ts",
+    "deploy": "forge build && node scripts/deploy.ts",
+    "settle": "node scripts/settle.ts",
+    "test:helper": "node --test \"scripts/*.test.ts\"",
+    "test:contract": "npm run fixtures && forge test",
+    "v2:build": "forge build --root v2",
+    "v2:test:helper": "node --test scripts/v2/qubo.test.ts",
+    "v2:test:contract": "node scripts/v2/fixtures.ts && forge test --root v2",
+    "v2:test:flow": "npm run v2:build && node --test scripts/v2/flow.test.ts",
+    "v2:test": "npm run typecheck && npm run v2:test:helper && npm run v2:test:contract && npm run v2:test:flow",
+    "v2:gas": "npm run v2:build && node scripts/v2/gas.ts",
+    "v2:max-n": "node scripts/v2/max-n.ts",
+    "v2:deploy": "npm run v2:build && node scripts/v2/deploy.ts",
+    "v2:demo": "node scripts/v2/demo.ts"
+  },
+  "dependencies": {
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.7",
+    "typescript": "^7.1.2"
+  }
+}

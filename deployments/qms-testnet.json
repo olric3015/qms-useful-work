@@ -1,0 +1,10 @@
+{
+  "chainId": 19480,
+  "address": "0x90de35e40abdb111bf7ab277c6f85cd0fedc4de8",
+  "deployTx": "0xdd803225cd0149791f11d05f99100c6187770f43246bd01f047ce5081c7efc21",
+  "jobId": "0",
+  "deadline": "1798239817",
+  "postTx": "0x3e00189371a50e4256d99a15102e9781c7e934ce70980084d745a203f353afec",
+  "submitTx": "0x25e4efd10da5f04dd67d37af1f56738ba9b05e7863dc2675d8b3774a5bbe9cb9",
+  "settleTx": "0x93cf049ce72f311b5130601d7641497e0ea3e0bcf9d1fa6e3851b959bae00aa8"
+}

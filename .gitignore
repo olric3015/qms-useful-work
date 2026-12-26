@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+.secrets/
+
+# dependencies and generated files
+node_modules/
+out/
+cache/
+broadcast/
+*.log
+
+# records of rehearsals on another node
+deployments/local.json
+deployments/local-v2.json
+
+# editor and OS files
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
