@@ -7,6 +7,8 @@ export interface SearchOptions {
   seconds: number;
   start?: string; // default: a random solution
   seed?: number;
+  /** Called about 5 times a second. `gain` is how far the best energy so far is below the start (float64). */
+  onProgress?: (elapsedMs: number, gain: number) => void;
 }
 export interface SearchResult { bits: string; energy: bigint; startEnergy: bigint; moves: number }
 
@@ -22,7 +24,7 @@ function rng(seed: number) {
   };
 }
 
-export function tabuSearch(instance: Instance, { seconds, start, seed = 1 }: SearchOptions): SearchResult {
+export function tabuSearch(instance: Instance, { seconds, start, seed = 1, onProgress }: SearchOptions): SearchResult {
   const { n, values } = instance;
   const random = rng(seed);
   start = start === undefined ? Array.from({ length: n }, () => (random() < 0.5 ? "1" : "0")).join("") : checkBits(start, n);
@@ -94,8 +96,14 @@ export function tabuSearch(instance: Instance, { seconds, start, seed = 1 }: Sea
   const bestX = x.slice();
   let roundBest = 0; // best since the last perturbation
   let stalled = 0;
-  const end = performance.now() + seconds * 1000;
-  for (let step = 0; step % 128 !== 0 || performance.now() < end; step++) {
+  const began = performance.now();
+  let reported = began;
+  for (let step = 0; ; step++) {
+    if (step % 128 === 0) {
+      const now = performance.now();
+      if (now - began >= seconds * 1000) break;
+      if (onProgress && now - reported >= 200) { reported = now; onProgress(now - began, -best); }
+    }
     let pick = -1;
     let lowest = Infinity;
     const aspiration = best - energy - margin; // a tabu bit may flip if that gives a new best

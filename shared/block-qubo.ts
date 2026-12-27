@@ -32,9 +32,13 @@ export function parseInfo(json: unknown, block: number): BlockInfo {
   return { block, solution: checkBits(solution), objective: BigInt(objective_value) };
 }
 
-/** Parses a gzip-compressed Matrix Market file, "array integer symmetric". */
-export async function parseInstance(gzip: Uint8Array<ArrayBuffer>, size = SIZE): Promise<Instance> {
-  const stream = new Blob([gzip]).stream().pipeThrough(new DecompressionStream("gzip"));
+/**
+ * Parses a Matrix Market file, "array integer symmetric". The explorer serves it gzip-compressed, but
+ * a proxy may already have decompressed it, so the first bytes decide.
+ */
+export async function parseInstance(bytes: Uint8Array<ArrayBuffer>, size = SIZE): Promise<Instance> {
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return parseMatrix(new TextDecoder().decode(bytes), size);
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
   return parseMatrix(await new Response(stream).text(), size);
 }
 

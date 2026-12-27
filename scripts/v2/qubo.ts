@@ -124,18 +124,15 @@ export function fitInt32(qubo: Qubo): Qubo & { scale: number } {
 /** Big-endian int32, 4 bytes per coefficient, as postJob expects. Throws rather than truncates. */
 export function pack({ n, q }: Qubo): `0x${string}` {
   if (q.length !== (n * (n + 1)) / 2) throw new Error("wrong number of coefficients");
-  const buffer = Buffer.alloc(4 * q.length);
-  q.forEach((v, i) => {
+  return `0x${q.map((v, i) => {
     if (!Number.isInteger(v) || v < -INT32_MAX - 1 || v > INT32_MAX)
       throw new Error(`coefficient ${i} is not an int32; use fitInt32 first`);
-    buffer.writeInt32BE(v, 4 * i);
-  });
-  return `0x${buffer.toString("hex")}`;
+    return (v >>> 0).toString(16).padStart(8, "0");
+  }).join("")}`;
 }
 
 export function unpack(hex: string, n: number): Qubo {
-  const buffer = Buffer.from(hex.slice(2), "hex");
-  return { n, q: Array.from({ length: buffer.length / 4 }, (_, i) => buffer.readInt32BE(4 * i)) };
+  return { n, q: Array.from({ length: (hex.length - 2) / 8 }, (_, i) => parseInt(hex.slice(2 + 8 * i, 10 + 8 * i), 16) | 0) };
 }
 
 /**

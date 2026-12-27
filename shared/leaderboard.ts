@@ -38,25 +38,25 @@ export function decodeClaim(log: ExplorerLog): Claim | null {
   };
 }
 
-/** Reads all Submitted events. Uses Blockscout because the public RPC limits log ranges to 100 blocks. */
-export async function fetchClaims(board: string, base = EXPLORER): Promise<Claim[]> {
-  const claims = new Map<string, Claim>(); // keyed, because pages can overlap when new logs arrive
+/** Reads all logs of a contract. Uses Blockscout because the public RPC limits log ranges to 100 blocks. */
+export async function fetchLogs(address: string, base = EXPLORER): Promise<ExplorerLog[]> {
+  const logs = new Map<string, ExplorerLog>(); // keyed, because pages can overlap when new logs arrive
   let query = "";
   for (;;) {
-    const url = `${base}/api/v2/addresses/${board}/logs${query}`;
+    const url = `${base}/api/v2/addresses/${address}/logs${query}`;
     const response = await fetch(url);
     if (!response.ok) throw new Error(`${url} answered ${response.status}`);
     const page = await response.json() as { items: ExplorerLog[]; next_page_params: Record<string, unknown> | null };
-    for (const log of page.items) {
-      const claim = decodeClaim(log);
-      if (claim) claims.set(`${claim.blockNumber}-${claim.logIndex}`, claim);
-    }
-    if (!page.next_page_params) return [...claims.values()];
+    for (const log of page.items) logs.set(`${log.block_number}-${log.index}`, log);
+    if (!page.next_page_params) return [...logs.values()];
     const next = `?${new URLSearchParams(Object.entries(page.next_page_params).map(([k, v]) => [k, String(v)]))}`;
     if (next === query) throw new Error("the explorer returned the same page twice");
     query = next;
   }
 }
+
+export const fetchClaims = async (board: string, base = EXPLORER): Promise<Claim[]> =>
+  (await fetchLogs(board, base)).map(decodeClaim).filter((claim) => claim !== null);
 
 const earliest = (a: Claim, b: Claim) => a.blockNumber - b.blockNumber || a.logIndex - b.logIndex;
 

@@ -5,6 +5,8 @@
 
 # dependencies and generated files
 node_modules/
+dist/
+.vercel/
 out/
 cache/
 broadcast/

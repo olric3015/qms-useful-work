@@ -4,6 +4,8 @@ A small "useful work" job board for QMS testnet (chain id 19480). A client posts
 test-QMS reward. Solvers submit bit vectors, the contract scores them on chain, and the lowest energy
 is paid after the deadline. Testnet only, not audited.
 
+**Website: https://qms-useful-work.vercel.app**
+
 | Version | Contract (source verified) |
 |---|---|
 | V2 | [`0xbbe0786558743304beee161a3936e9856b82ff52`](https://testnet.qmsscan.io/address/0xbbe0786558743304beee161a3936e9856b82ff52) |
@@ -113,3 +115,23 @@ Known limits (testnet only, not audited):
 - The leaderboard scores at most the first 2000 distinct solutions per block. Someone who submits 2000
   worthless ones first can keep later solutions out.
 - Submissions are public, so a pending one can be copied and mined first. The earliest one gets the credit.
+
+## Website
+
+`site/` is a static site (Vite, TypeScript, Preact) that uses the code in `shared/`. Transactions are signed
+in the visitor's browser wallet. The explorer's block QUBO endpoints do not allow cross-origin requests, so
+`/qubo/:block` and `/qubo/:block/instance` are rewritten to them, in `site/vercel.json` and by the dev server.
+
+```
+cd site
+npm install
+npm run dev
+npm run build
+npm test                 # ABI, backup file and input checks
+npm run check -- <url>   # drives a running site in Chrome; sends no transactions
+npm run snapshot         # re-verify all BestKnownBoard claims and store the results for the site
+npm run deploy           # needs `npx vercel login` and `npx vercel link` once
+```
+
+The best known page shows the results stored by `npm run snapshot` while a block's claims are unchanged.
+Visitors can repeat every check in their browser.
