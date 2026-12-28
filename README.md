@@ -7,8 +7,12 @@ An open test bed for useful work on QMS: post an optimization problem with a rew
 QMS miners solve QUBO optimization problems to produce blocks (Proof of Useful Work), and QMS plans a
 marketplace where clients submit real problems. This project lets anyone try that idea on Testnet 2 today.
 
-Delivery routes are one example of such a problem. QMS used that example in a post on December 25, 2026
-([@QMSNetwork on X](https://x.com/QMSNetwork)), and the job board here has a template for it.
+Delivery routes are one example. In a [post on December 25, 2026](https://x.com/QMSNetwork/status/2136446644426362901),
+QMS wrote: "Finding the most efficient delivery route is one example of the real-world problems QMS miners
+could help solve through Proof of Useful Work in the future."
+
+[Job 1](https://qms-useful-work.vercel.app/#/jobs/1) on our job board is a 13-city delivery route (TSP) problem
+that anyone can try today on Testnet 2 (open for new answers until December 29, 2026, 09:28 UTC).
 
 ## What it does
 
