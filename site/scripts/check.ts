@@ -11,7 +11,7 @@ const shots = process.argv[3];
 const only = process.argv[4]; // runs only the checks whose name contains this text
 if (shots) mkdirSync(shots, { recursive: true });
 const FUNDED = "0xE62a558366366B0F447f3fdFBd20de67E04EE129"; // only used as `from` in gas estimates
-const MINER = "−44860625292409432104";
+const MINER = { short: "−4.49e19", exact: "−44860625292409432104" };
 
 const browser = await chromium.launch({ channel: "chrome" });
 let sendAttempts = 0;
@@ -75,7 +75,8 @@ const checks: Record<string, () => Promise<void>> = {
     const page = await open("/blocks/223800", { wallet: true });
     await page.getByRole("button", { name: "Check it in this browser" }).click();
     await has(page, "Recomputed from the matrix, matches the published value");
-    assert.equal(await page.locator("#miner-energy").textContent(), MINER);
+    assert.equal(await page.locator("#miner-energy").textContent(), MINER.short);
+    assert.equal(await page.locator("#miner-energy").getAttribute("title"), MINER.exact);
     await page.getByLabel("Seconds").fill("6");
     await page.getByRole("button", { name: "Solve in browser" }).click();
     await has(page, /below the start so far/);
@@ -173,6 +174,14 @@ const checks: Record<string, () => Promise<void>> = {
     const ended = await openJob0(-120, -60);
     await ended.getByRole("button", { name: "Finalize job" }).click();
     await has(ended, "This job is already finalized.");
+  },
+  async "the MetaMask note shows until a wallet is connected, and the footer links to the roadmap"() {
+    const page = await open("/");
+    await has(page, /MetaMask may show a warning for this new domain/);
+    assert.match(await page.locator("footer").getByRole("link", { name: "Roadmap" }).getAttribute("href") ?? "", /ROADMAP\.md$/);
+    const connected = await open("/", { wallet: true });
+    await connected.locator(".account").waitFor();
+    assert.equal(await connected.getByText(/MetaMask may show a warning/).count(), 0);
   },
   async "nothing is wider than a phone screen"() {
     await Promise.all(["/", "/jobs", "/jobs/0", "/jobs/new", "/blocks", "/blocks/223943"].map(async (path) => {

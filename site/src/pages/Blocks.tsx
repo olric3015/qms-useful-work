@@ -1,10 +1,10 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { improvementPercent } from "../../../shared/block-qubo.ts";
-import { Address, Notice, Tx } from "../components/ui.tsx";
+import { Address, Energy, Notice, Tx } from "../components/ui.tsx";
 import { blockInfo, checkBlock, checkedFor, claims, claimsError, recentBlocks, refreshClaims } from "../lib/blocks.ts";
 import { errorText } from "../lib/errors.ts";
-import { minus, percent } from "../lib/format.ts";
+import { percent } from "../lib/format.ts";
 
 const PAGE = 25;
 const PARALLEL = 3; // blocks checked at the same time
@@ -44,9 +44,9 @@ function Row({ block, work, check }: { block: number; work: Work; check: (blocks
   return (
     <tr data-block={block} data-valid={best ? "" : undefined}>
       <Cell label="Block"><a href={`#/blocks/${block}`}><b>{block}</b></a></Cell>
-      <Cell label="Miner energy" num>{known ? <span class="mono">{minus(miner)}</span> : <span class="muted">{miner || "…"}</span>}</Cell>
+      <Cell label="Miner energy" num>{known ? <Energy value={miner} /> : <span class="muted">{miner || "…"}</span>}</Cell>
       <Cell label="Best known energy" num>
-        {best ? <span class="mono strong">{minus(String(best.claimedEnergy))}</span> : <span class="muted">{has && !result ? "Not checked" : "Miner's"}</span>}
+        {best ? <Energy strong value={best.claimedEnergy} /> : <span class="muted">{has && !result ? "Not checked" : "Miner's"}</span>}
       </Cell>
       <Cell label="Improvement" num>{best && known ? percent(improvementPercent(BigInt(miner), best.claimedEnergy)) : <span class="muted">None</span>}</Cell>
       <Cell label="Solver">{best ? <Address value={best.solver} /> : <span class="muted">{has ? "Not checked" : "Miner"}</span>}</Cell>

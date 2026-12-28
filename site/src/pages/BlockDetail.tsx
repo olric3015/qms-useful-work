@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { improvementPercent, type BlockInfo, type Words } from "../../../shared/block-qubo.ts";
 import { decodeClaim } from "../../../shared/leaderboard.ts";
 import { BitGrid, differences } from "../components/BitGrid.tsx";
-import { Address, BlockLink, Fact, Notice, Progress, Tx, TxButton } from "../components/ui.tsx";
+import { Address, BlockLink, Energy, Fact, Notice, Progress, Tx, TxButton } from "../components/ui.tsx";
 import { BlockWorker, blockInfo, checkedFor, claims, claimsError, refreshClaims, saveChecked } from "../lib/blocks.ts";
 import { ADDRESS, bestKnownAbi } from "../lib/chain.ts";
 import { errorText } from "../lib/errors.ts";
-import { count, minus, percent } from "../lib/format.ts";
+import { count, percent } from "../lib/format.ts";
 
 interface Loaded { solution: string; published: bigint; minerEnergy: bigint }
 interface Result { bits: string; words: Words; energy: bigint; moves: number }
@@ -90,12 +90,12 @@ export function BlockDetail({ block }: { block: number }) {
           <div>
             <dl class="facts one">
               <Fact label="Miner energy">
-                <span class="mono" id="miner-energy">{minus(String(loaded?.minerEnergy ?? info.objective))}</span>
+                <Energy id="miner-energy" value={loaded?.minerEnergy ?? info.objective} />
                 <small>{loaded ? <span class="ok">Recomputed from the matrix, matches the published value</span>
                   : <>Published value. <button type="button" class="link" disabled={!!progress} onClick={verify}>Check it in this browser</button></>}</small>
               </Fact>
               <Fact label="Best known energy">
-                {best ? <><span class="mono strong">{minus(String(best.claimedEnergy))}</span>
+                {best ? <><Energy strong value={best.claimedEnergy} />
                   <small>{percent(improvementPercent(info.objective, best.claimedEnergy))} lower, by <Address value={best.solver} />. <Tx hash={best.txHash} label="View transaction" /></small></>
                   : own.length && !checked ? <>{own.length} not checked yet <small><button type="button" class="link" disabled={!!progress} onClick={verify}>Check in this browser</button></small></>
                   : <>No valid submission yet</>}
@@ -123,7 +123,7 @@ export function BlockDetail({ block }: { block: number }) {
               {progress && <Progress value={progress.value} label={progress.text} />}
               {result && (
                 <div class="found" id="result">
-                  <p>Found <b class="mono">{minus(String(result.energy))}</b></p>
+                  <p>Found <Energy strong value={result.energy} /></p>
                   <p>
                     {percent(improvementPercent(info.objective, result.energy))} lower than the miner's energy, after {count(result.moves)} moves.
                     The energy was recomputed exactly from the matrix.

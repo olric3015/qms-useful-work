@@ -3,7 +3,7 @@ import { useState } from "preact/hooks";
 import type { TransactionReceipt } from "viem";
 import { EXPLORER, FAUCET, addressUrl, txUrl } from "../lib/chain.ts";
 import { errorText } from "../lib/errors.ts";
-import { short } from "../lib/format.ts";
+import { minus, short, shortEnergy } from "../lib/format.ts";
 import { account, connect, sendTx, switchNetwork, wrongChain, type Call, type TxState } from "../lib/wallet.ts";
 
 export const Ext = ({ href, children, class: c }: { href: string; children: ComponentChildren; class?: string }) => (
@@ -13,6 +13,12 @@ export const Address = ({ value }: { value: string }) => <Ext href={addressUrl(v
 export const Tx = ({ hash, label }: { hash: string; label?: string }) => (
   <Ext href={txUrl(hash)} class={label ? undefined : "mono"}>{label ?? short(hash)}</Ext>
 );
+/** An energy in readable form. If it had to be shortened, the exact value is in the tooltip. */
+export const Energy = ({ value, strong, id }: { value: bigint | string; strong?: boolean; id?: string }) => {
+  const exact = minus(String(value));
+  const text = shortEnergy(value);
+  return <span class={strong ? "mono strong" : "mono"} id={id} title={text === exact ? undefined : exact}>{text}</span>;
+};
 export const BlockLink = ({ block }: { block: number }) => <Ext href={`${EXPLORER}/block/${block}`}>View on explorer</Ext>;
 
 export const Notice = ({ children, tone = "info", retry }: {

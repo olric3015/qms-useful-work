@@ -25,13 +25,15 @@ small { font-size: .875rem; color: var(--muted); }
 .error { color: var(--error); }
 
 .testnet { padding: .45rem 1.25rem; text-align: center; font-size: .875rem; color: var(--muted); background: var(--raised); border-bottom: 1px solid var(--line); }
-.top, main, footer { width: 100%; max-width: 70rem; margin-inline: auto; padding-inline: 1.25rem; }
+.top, .wallet-note, main, footer { width: 100%; max-width: 70rem; margin-inline: auto; padding-inline: 1.25rem; }
 .top { display: flex; align-items: center; gap: 1.75rem; padding-block: 1rem; }
 .brand { display: flex; align-items: center; gap: .6rem; font-weight: 600; text-decoration: none; margin-right: auto; white-space: nowrap; }
 nav { display: flex; gap: 1.5rem; }
 nav a { color: var(--muted); text-decoration: none; padding-block: .5rem; border-bottom: 2px solid transparent; white-space: nowrap; }
 nav a:hover { color: var(--text); }
 nav a[aria-current] { color: var(--text); border-color: var(--accent); }
+.wallet-note { text-align: right; text-wrap: balance; font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+.mono[title] { cursor: help; }
 .account { padding: .45rem .75rem; border: 1px solid var(--line); border-radius: 6px; }
 main { flex: 1; padding-block: clamp(1.5rem, 5vw, 3.5rem) 5rem; }
 main > section { margin-top: clamp(3rem, 7vw, 5rem); }
@@ -208,6 +210,7 @@ td .mono { font-size: .8125rem; } td small { display: block; }
   .top { column-gap: .75rem; }
   .split.wide-left aside { order: -1; }
   .split.wide-left .tour { max-width: 16rem; }
+  .wallet-note { text-align: left; }
   footer span { width: 100%; }
 }
 @media (max-width: 30rem) {

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "preact/hooks";
-import { Notice, TxButton } from "../components/ui.tsx";
+import { Energy, Notice, TxButton } from "../components/ui.tsx";
 import { TourMap } from "../components/TourMap.tsx";
 import { decodeTour } from "../../../scripts/v2/qubo.ts";
 import { ADDRESS, boardAbi, chainNow, client } from "../lib/chain.ts";
-import { duration, minus, qmsAmount } from "../lib/format.ts";
+import { duration, qmsAmount } from "../lib/format.ts";
 import { KINDS, PHASE_LABEL, addReceipt, jobs, jobsError, phaseOf, refreshJobs, type Job } from "../lib/jobs.ts";
 import { account } from "../lib/wallet.ts";
 
@@ -52,7 +52,7 @@ const JobCard = ({ job }: { job: Job }) => (
     <dl>
       <div><dt>Reward</dt><dd>{qmsAmount(job.reward)}</dd></div>
       <div><dt>Bond</dt><dd>{qmsAmount(job.bond)}</dd></div>
-      <div><dt>Best energy</dt><dd class="mono">{job.best ? minus(String(job.best.energy)) : "None yet"}</dd></div>
+      <div><dt>Best energy</dt><dd>{job.best ? <Energy value={job.best.energy} /> : <span class="mono">None yet</span>}</dd></div>
     </dl>
   </a>
 );

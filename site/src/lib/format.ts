@@ -2,6 +2,11 @@ import { formatEther } from "viem";
 
 export const short = (hex: string) => `${hex.slice(0, 6)}…${hex.slice(-4)}`;
 export const minus = (text: string) => text.replace(/^-/, "−");
+/** Energies of 13 digits or more in short form, such as −4.61e19. Smaller ones stay exact. */
+export function shortEnergy(value: bigint | string): string {
+  const exact = String(value);
+  return minus(exact.replace("-", "").length > 12 ? Number(exact).toExponential(2).replace("e+", "e") : exact);
+}
 export const qmsAmount = (wei: bigint) => `${formatEther(wei)} QMS`;
 export const percent = (value: number, digits = 2) => `${minus(value.toFixed(digits))}%`;
 export const count = (value: number) => value.toLocaleString("en-US");

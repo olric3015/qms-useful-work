@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { tourLength, tsp, unpack, decodeTour, chosen } from "../../../scripts/v2/qubo.ts";
 import { TourMap } from "../components/TourMap.tsx";
-import { Address, ConnectButton, Fact, Notice, Progress, Tx, TxButton } from "../components/ui.tsx";
+import { Address, ConnectButton, Energy, Fact, Notice, Progress, Tx, TxButton } from "../components/ui.tsx";
 import { ADDRESS, boardAbi, chainNow, client } from "../lib/chain.ts";
 import { errorText } from "../lib/errors.ts";
-import { dateTime, minus, plural, qmsAmount } from "../lib/format.ts";
+import { dateTime, plural, qmsAmount } from "../lib/format.ts";
 import { KINDS, addReceipt, jobs, jobsError, phaseOf, refreshJobs, type Commit, type Job } from "../lib/jobs.ts";
 import { createSecret, downloadSecret, parseSecret, storeSecret, storedSecrets, type Secret } from "../lib/secrets.ts";
 import { account } from "../lib/wallet.ts";
@@ -66,12 +66,12 @@ function Solve({ job, found, onFound }: { job: Job; found: Found | null; onFound
         </label>
         <button type="button" class={found ? "quiet" : "primary"} disabled={!!running} onClick={solve}>{found ? "Search again" : "Solve in browser"}</button>
       </div>
-      {running && <Progress value={running.done} label={running.energy ? <>Best so far <span class="mono">{minus(running.energy)}</span></> : "Loading the matrix…"} />}
+      {running && <Progress value={running.done} label={running.energy ? <>Best so far <Energy value={running.energy} /></> : "Loading the matrix…"} />}
       {error && <Notice tone="error">{error}</Notice>}
       {found && (
         <p class="found">
-          Found energy <b class="mono">{minus(String(found.energy))}</b>, confirmed by the contract. <Meaning job={job} {...found} />.
-          {job.best && ` The best revealed energy is ${minus(String(job.best.energy))}.`}
+          Found energy <Energy strong value={found.energy} />, confirmed by the contract. <Meaning job={job} {...found} />.
+          {job.best && <> The best revealed energy is <Energy value={job.best.energy} />.</>}
         </p>
       )}
     </>
@@ -169,7 +169,7 @@ function Actions({ job }: { job: Job }) {
         call={() => ({ address: ADDRESS.v2, abi: boardAbi, functionName: "finalize", args: [job.id] })} />
     </section>
   );
-  if (revealed) return <section class="panel"><h2>You revealed</h2><p>Your energy is <b class="mono">{minus(String(revealed.energy))}</b>. Your bond can be withdrawn.</p></section>;
+  if (revealed) return <section class="panel"><h2>You revealed</h2><p>Your energy is <Energy strong value={revealed.energy} />. Your bond can be withdrawn.</p></section>;
   if (mine) return (
     <section class="panel"><h2>Reveal your solution</h2>
       <p>You committed. {phase === "commit" ? `Revealing opens at ${dateTime(job.commitDeadline)}.` : `Reveal before ${dateTime(job.revealDeadline)} to get your bond back.`}</p>
@@ -219,7 +219,7 @@ export function JobDetail({ id }: { id: string }) {
           <dl class="facts">
             <Fact label="Reward">{qmsAmount(job.reward)}</Fact>
             <Fact label="Bond">{qmsAmount(job.bond)}</Fact>
-            <Fact label="Best energy">{job.best ? <><span class="mono">{minus(String(job.best.energy))}</span><small><Meaning job={job} {...job.best} /></small></> : "None yet"}</Fact>
+            <Fact label="Best energy">{job.best ? <><Energy value={job.best.energy} /><small><Meaning job={job} {...job.best} /></small></> : "None yet"}</Fact>
             <Fact label="Best solver">{job.best ? <Address value={job.best.solver} /> : "None yet"}</Fact>
             <Fact label="Commit until">{dateTime(job.commitDeadline)}</Fact>
             <Fact label="Reveal until">{dateTime(job.revealDeadline)}</Fact>
@@ -238,7 +238,7 @@ export function JobDetail({ id }: { id: string }) {
             return (
               <li key={String(c.order)}>
                 <Address value={c.solver} />
-                <span>{r ? <span class="mono">{minus(String(r.energy))}</span> : "Not revealed"}</span>
+                <span>{r ? <Energy value={r.energy} /> : "Not revealed"}</span>
                 <span class="links"><Tx hash={c.tx} label="Commit" />{r && <Tx hash={r.tx} label="Reveal" />}</span>
               </li>
             );

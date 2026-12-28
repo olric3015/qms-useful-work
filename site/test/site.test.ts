@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { stringToHex, toEventSelector, toFunctionSelector, type AbiEvent, type AbiFunction } from "viem";
 import { ADDRESS, bestKnownAbi, boardAbi } from "../src/lib/chain.ts";
+import { shortEnergy } from "../src/lib/format.ts";
 import { parseCities } from "../src/lib/jobs.ts";
 import { createSecret, parseSecret } from "../src/lib/secrets.ts";
 
@@ -32,6 +33,13 @@ test("a backup file is accepted only for its own job, account and commitment", (
   assert.throws(() => parseSecret(JSON.stringify({ ...secret, bits: "1" }), 7n, account, secret.hash), /does not match/);
   assert.throws(() => parseSecret("hello", 7n, account, secret.hash), /not a backup file/);
   assert.notEqual(createSecret(7n, 12345n, account).salt, secret.salt);
+});
+
+test("only large energies are shortened", () => {
+  assert.equal(shortEnergy(-46087629175995698826n), "−4.61e19");
+  assert.equal(shortEnergy("-999999999999"), "−999999999999");
+  assert.equal(shortEnergy(-65553n), "−65553");
+  assert.equal(shortEnergy(0n), "0");
 });
 
 test("city coordinates from strangers are checked", () => {

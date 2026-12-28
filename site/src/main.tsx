@@ -53,6 +53,12 @@ function App() {
         </nav>
         <Wallet />
       </header>
+      {!account.value && (
+        <p class="wallet-note">
+          MetaMask may show a warning for this new domain. It has been reported to MetaMask as a false positive. The site
+          only calls the verified contracts <a href="#/">listed on the home page</a> and never asks for token approvals.
+        </p>
+      )}
       <main>
         {walletError.value && <Notice tone="error">{walletError.value}</Notice>}
         {rpcDown.value && <Notice tone="error">The QMS testnet RPC is not answering. Lists still work, but transactions and job solving may not.</Notice>}
@@ -60,7 +66,7 @@ function App() {
       </main>
       <footer>
         <span>QMS testnet, chain 19480</span>
-        <Ext href={GITHUB}>GitHub</Ext><Ext href={FAUCET}>Faucet</Ext><Ext href="https://testnet.qmsscan.io">Explorer</Ext>
+        <Ext href={GITHUB}>GitHub</Ext><Ext href={`${GITHUB}/blob/main/ROADMAP.md`}>Roadmap</Ext><Ext href={FAUCET}>Faucet</Ext><Ext href="https://testnet.qmsscan.io">Explorer</Ext>
       </footer>
     </>
   );
